@@ -1,0 +1,49 @@
+/* Brillos y ambiente navideño */
+body{background:radial-gradient(circle at 10% 10%,#00c98d66,transparent 35%),radial-gradient(circle at 90% 25%,#ff174466,transparent 35%),
+ radial-gradient(circle at 20% 70%,#8e44ff55,transparent 40%),radial-gradient(circle at 85% 85%,#00b4ff55,transparent 40%),#08112e fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:10px;z-index:6;background:repeating-linear-gradient(45deg,#ff1744 0 14px,#fff 14px 28px)}
+h1,h2{color:#fff;text-shadow:0 0 8px #fff,0 0 20px #ff1744,0 0 42px #ff1744;animation:neon 2.5s infinite alternate}
+h2{font-size:clamp(2.8rem,11vw,4.8rem)}
+h3{color:#ffe27a;text-shadow:0 0 10px #ffb300,0 0 26px #ff6d00}
+h3::before,h3::after{content:" ❄ ";color:#9ee7ff;text-shadow:0 0 12px #00b4ff}
+@keyframes neon{to{text-shadow:0 0 6px #fff,0 0 22px #00e5a0,0 0 48px #00e5a0}}
+#contenido>section{margin:2.5rem auto;width:calc(100% - 1.4rem);max-width:620px;border:2px solid transparent;border-radius:28px;
+ background:linear-gradient(#0d1b45e6,#0d1b45e6) padding-box,linear-gradient(135deg,#ff1744,#ffd600,#00e676,#00b0ff,#d500f9) border-box;
+ box-shadow:0 0 28px #00b0ff66,0 0 60px #ff174433}
+#contenido>#carta{background:#fff8ee;border:8px solid transparent;border-image:repeating-linear-gradient(45deg,#d50032 0 10px,#fff 10px 20px,#00893f 20px 30px) 8;box-shadow:0 0 60px #ffd600aa}
+#carta h3{text-shadow:none}
+.boton{background:linear-gradient(135deg,#ff1744,#d500f9);box-shadow:0 0 18px #ff1744aa;transition:transform .2s,box-shadow .2s}
+.boton:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 0 34px #ffd600}
+#regalo{filter:drop-shadow(0 0 28px #ffd600);transform-origin:bottom}
+#arbol{filter:drop-shadow(0 0 22px #00e676aa)}
+.fila{background:linear-gradient(#00c46a,#046b3c);border-bottom:4px dotted #ffe27a}
+.esfera{animation:foco 1.4s infinite alternate}
+.esfera:nth-child(even){animation-delay:.7s}
+@keyframes foco{to{box-shadow:0 0 26px 6px var(--c)}}
+.estrella{animation:gira 6s linear infinite}
+#juego,#aventura{box-shadow:0 0 30px #00e5ffaa}
+.ficha{background:repeating-linear-gradient(45deg,#d50032 0 10px,#ff4d6d 10px 20px);box-shadow:0 0 12px #ff174488}
+.ficha.vuelta{background:#fff8ee;box-shadow:0 0 22px #ffd600}
+#disco{box-shadow:0 0 35px #d500f9,0 0 70px #00b0ff88}
+.subir{display:inline-block;margin-top:1rem}
+.subir input{position:absolute;opacity:0;width:1px;height:1px}
+.subir:focus-within{outline:3px solid #fff}
+#frasco{filter:drop-shadow(0 0 22px #00e5ff)}
+#trineo{position:fixed;top:5vh;left:0;z-index:4;font-size:clamp(1.4rem,4vw,2.4rem);white-space:nowrap;pointer-events:none;filter:drop-shadow(0 0 10px #ffd600);animation:vuela 18s linear infinite}
+/* los emojis miran a la izquierda, así que vuela de derecha a izquierda */
+@keyframes vuela{0%{transform:translate(100vw,0)}30%{transform:translate(40vw,4vh)}65%,100%{transform:translate(-110%,-2vh)}}
+.chispa{position:fixed;z-index:8;pointer-events:none}
+@media(prefers-reduced-motion:reduce){h1,h2,.esfera,.estrella,#trineo{animation:none}#trineo{display:none}}
+#conexion{display:flex;align-items:center;justify-content:center;font-size:3rem;margin:1rem 0}
+#conexion span{position:relative;width:min(50%,260px);height:3rem;border-bottom:3px dotted #ffe27a}
+#conexion i{position:absolute;left:0;font-size:1.6rem;font-style:normal;opacity:0;animation:viaja 3s linear infinite;filter:drop-shadow(0 0 8px #ff4d9d)}
+#conexion i:nth-child(2){animation-delay:1s}
+#conexion i:nth-child(3){animation-delay:2s}
+@keyframes viaja{15%,85%{opacity:1}100%{left:90%}}
+/* Táctil: sin selección de texto ni menús al jugar */
+#juego,#aventura,.control-juego,.ficha{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.boton{min-height:48px}
+.control-juego{display:none;width:100%;min-height:70px;font-size:1.4rem;margin-bottom:.8rem;touch-action:none}
+#aventura{width:min(100%,130vh);touch-action:none}
+/* solo aparece en pantallas táctiles */
+@media(any-pointer:coarse){.control-juego{display:block}}

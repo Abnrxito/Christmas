@@ -1,0 +1,63 @@
+:root{--noche:#0b1e3f;--aurora:#1f7a6d;--rosa:#ff8fab;--oro:#ffd166;--nieve:#f5f9ff;--rojo:#c9184a}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{min-height:100vh;color:var(--nieve);font-family:Fraunces,Georgia,serif;text-align:center;line-height:1.6;
+ background:radial-gradient(ellipse at 20% 0,#1f7a6d99,transparent 55%),radial-gradient(ellipse at 85% 15%,#7b4bb788,transparent 50%),var(--noche) fixed}
+#cielo{position:fixed;inset:0;pointer-events:none;z-index:5}
+h1,h2,h3,.firma{font-family:'Dancing Script',cursive;line-height:1.2}
+h1{font-size:2.4rem;margin-top:2rem}
+h2{font-size:clamp(2.4rem,9vw,4rem);color:var(--oro);text-shadow:0 0 24px #ffd16688}
+h3{font-size:2.3rem;color:var(--rosa);margin-bottom:.5rem}
+header,section{padding:3rem 1.2rem;max-width:620px;margin:auto}
+#portada{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#regalo{width:160px;height:170px;background:none;border:0;cursor:pointer;position:relative;animation:brinco 1.8s infinite}
+.caja,.tapa{position:absolute;left:10px;right:10px;bottom:0;height:110px;border-radius:8px;
+ background:linear-gradient(90deg,transparent 42%,var(--oro) 42% 58%,transparent 58%),var(--rojo)}
+.tapa{left:0;right:0;bottom:108px;height:34px;transition:transform .8s,opacity .8s;filter:brightness(1.15)}
+.tapa::after{content:"🎀";position:absolute;top:-38px;left:50%;transform:translateX(-50%);font-size:3rem}
+#regalo.abierto{animation:none}
+#regalo.abierto .tapa{transform:translateY(-120px) rotate(-25deg);opacity:0}
+@keyframes brinco{50%{transform:translateY(-12px) rotate(3deg)}}
+#arbol{display:flex;flex-direction:column;align-items:center;margin:1.5rem 0}
+.fila{display:flex;justify-content:center;gap:10px;padding:6px 18px;background:linear-gradient(#2a9d6f,#14533c);
+ clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);min-height:62px;align-items:center}
+.estrella{font-size:3rem;filter:drop-shadow(0 0 14px var(--oro))}
+.tronco{width:46px;height:40px;background:#7f5539}
+.esfera{width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;
+ background:radial-gradient(circle at 30% 30%,#fff,var(--c) 45%);box-shadow:0 0 12px var(--c);transition:transform .2s}
+.esfera:hover,.esfera.vista{transform:scale(1.2)}
+#razon{min-height:4em;font-size:1.3rem;color:var(--oro)}
+#juego{display:block;width:100%;max-width:360px;margin:1rem auto;border:2px solid var(--oro);border-radius:20px;background:#06122a;touch-action:none}
+.boton{font:600 1.1rem Fraunces,serif;background:var(--rojo);color:var(--nieve);border:0;border-radius:40px;padding:.8rem 1.8rem;cursor:pointer}
+button:focus-visible{outline:3px solid var(--nieve)}
+#carta{background:#fff8ee;color:#3a1c2b;border-radius:6px;margin:2rem 1rem 4rem;box-shadow:0 0 50px #ffd16666}
+@media(min-width:660px){#carta{margin-inline:auto}}
+#carta h3,.firma{color:var(--rojo)}
+#texto{white-space:pre-line;text-align:left;min-height:12em}
+.firma{font-size:1.8rem;margin:1rem 0}
+#aventura{display:block;width:100%;margin:1rem auto;border:2px solid var(--rosa);border-radius:16px;touch-action:manipulation;cursor:pointer}
+.destacado{font-size:1.3rem;color:var(--oro);min-height:3.2em;margin:.5rem 0}
+
+#luces{display:flex;justify-content:space-around;overflow:hidden;border-top:2px solid #14533c}
+#luces i{width:9px;height:15px;border-radius:50%;background:var(--c);box-shadow:0 0 14px 3px var(--c);animation:titila 1.2s infinite alternate}
+@keyframes titila{to{opacity:.25}}
+#disco{width:min(55vw,200px);aspect-ratio:1;margin:auto;border-radius:50%;display:grid;place-items:center;font-size:2.5rem;
+ background:radial-gradient(circle,var(--rosa) 0 22%,transparent 23%),repeating-radial-gradient(circle,#111 0 4px,#333 5px 6px)}
+.gira{animation:gira 3s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+#avance{width:100%;height:8px;accent-color:var(--rosa)}
+.controles{display:flex;gap:1rem;justify-content:center;margin:1rem}
+#enlace{color:var(--oro)}
+#playlist{list-style-position:inside;text-align:left}
+#playlist button{font:inherit;color:inherit;background:none;border:0;padding:.7rem .3rem;cursor:pointer;text-align:left}
+#playlist .activa{color:var(--oro);background:#ffffff18;border-radius:8px}
+#frasco{font-size:6rem;background:none;border:0;cursor:pointer}
+.papel{background:#fff8ee;color:#3a1c2b;padding:1.2rem;border-radius:4px;transform:rotate(-1deg);margin-top:1rem}
+#memorama{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;max-width:420px;margin:1rem auto}
+.ficha{aspect-ratio:1;font-size:clamp(1.6rem,8vw,2.6rem);border:2px solid var(--oro);border-radius:12px;background:var(--rojo);cursor:pointer;transition:transform .3s}
+.ficha.vuelta{background:#fff8ee;transform:rotateY(360deg)}
+/* juegos: caben completos también con el celular acostado */
+#juego{width:min(100%,420px,52vh);max-width:100%}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:380px){h1{font-size:2rem}header,section{padding:2.2rem .8rem}.fila{gap:6px}.esfera{width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){#regalo,#luces i,.gira{animation:none}}
